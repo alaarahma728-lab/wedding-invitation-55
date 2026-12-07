@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E3EDF3;
+  --card:#FAFCFE;
+  --ink:#40596B;
+  --accent:#668BA5;
+  --soft:#B5C8D5;
+  --pale:#C6D9E5;
+  --silver:#B5A99A;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D4E3EC;color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif;text-align:center}
+main{max-width:440px;margin:0 auto;background:var(--paper);overflow:hidden;min-height:100vh}
+h2{color:var(--accent);font-size:20px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.btn{display:inline-block;border:0;border-radius:40px;background:var(--accent);color:#fff;font:700 15px "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;padding:13px 30px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+a{color:var(--accent)}
+input,textarea{width:100%;font:17px "Cormorant Garamond",Georgia,serif;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:12px;margin-bottom:12px}
+textarea{min-height:100px;resize:vertical}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <path id="petal" d="M0 0C-11-8-13-24 0-31C13-24 11-8 0 0Z"/>
+  <g id="bloom">
+    <g fill="#FAFCFE" stroke="#9BB8CC" stroke-width="1"><use href="#petal"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/></g>
+    <g fill="#DCEAF2" transform="rotate(30) scale(.55)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+    <circle r="5" fill="#B5A99A"/>
+  </g>
+  <path id="leaf" d="M0 0C12-14 32-14 44 0C32 14 12 14 0 0Z" fill="#A9C2D1" opacity=".85"/>
+  <g id="spray">
+    <use href="#leaf" transform="rotate(-150)"/><use href="#leaf" transform="rotate(-75) scale(1.2)"/><use href="#leaf" transform="rotate(20)"/><use href="#leaf" transform="rotate(105) scale(1.15)"/>
+    <use href="#bloom"/><use href="#bloom" transform="translate(34 28) scale(.65)"/><use href="#bloom" transform="translate(-30 36) scale(.5)"/><use href="#bloom" transform="translate(28 -32) scale(.42)"/>
+  </g>
+  <g id="swirl" fill="none" stroke="#9BB8CC" stroke-width="1.4" stroke-linecap="round">
+    <path d="M0 0C40-2 70 12 70 36C70 56 44 60 40 44C37 32 50 28 55 36"/><path d="M20 3C26 22 14 38 0 34C-10 30-6 18 3 21"/><path d="M52 13C70-4 94 2 96 16C97 26 84 28 82 20"/>
+  </g>
+</defs>
+</svg>
+
+<style>
+#cover{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 35%,#A9C9DC,#668BA5);display:flex;align-items:center;justify-content:center;padding:24px;transition:transform 1s cubic-bezier(.7,0,.25,1),visibility 0s 1s}
+#cover.gone{transform:translateY(-105%);visibility:hidden}
+.env{position:relative;width:min(100%,330px);background:var(--card);border-radius:8px;padding:34px 20px 36px;box-shadow:0 22px 50px #29475B55;overflow:hidden}
+.env .heart{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;font-size:28px;line-height:58px;margin:0 auto 18px;animation:beat 1.8s infinite}
+@keyframes beat{50%{transform:scale(1.09)}}
+.env .n{font-size:29px;line-height:1.25}
+.env hr{width:90px;margin:14px auto;border:0;border-top:1px solid var(--soft)}
+.env .btn{margin-top:16px;text-transform:none;font-size:17px;padding:10px 42px}
+.corner{position:absolute;width:130px;height:130px;pointer-events:none}
+.tl{top:-30px;left:-30px}.br{bottom:-30px;right:-30px;transform:rotate(180deg)}
+.flake{position:fixed;top:-30px;z-index:21;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(420deg)}}
+.tag{font-size:13px;opacity:.75;margin-top:14px;direction:rtl}
+.hero{padding:44px 14px 10px}
+.hero .w{letter-spacing:.28em;text-transform:uppercase;font-size:13px}
+.frame{width:100%;max-width:400px;display:block;margin:10px auto}
+.frame text{font-family:"Cormorant Garamond",Georgia,serif;fill:var(--accent);text-anchor:middle}
+section{padding:34px 22px;position:relative}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(30px);transition:.9s}
+.js .rv.in{opacity:1;transform:none}
+.side{position:absolute;width:110px;pointer-events:none;opacity:.8}
+.person b{display:block;font-weight:500;font-size:36px}
+.person span{font-size:12px;letter-spacing:.25em;text-transform:uppercase}
+.amp{font-size:34px;font-style:italic;margin:12px;color:var(--soft)}
+.date{display:flex;justify-content:center;align-items:center;gap:18px;margin:14px 0 4px;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.date span{width:100px}
+.date b{font-size:30px;font-weight:500;border-inline:1px solid var(--soft);padding:0 18px}
+.time{font-size:23px;margin-top:8px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ph{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--soft);background:linear-gradient(160deg,#FAFCFE,#C6D9E5);display:flex;align-items:center;justify-content:center;overflow:hidden;font-style:italic;color:var(--ink)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.recep{padding-inline:56px}
+.pillar{position:absolute;top:20px;bottom:20px;width:36px;height:calc(100% - 40px);opacity:.55}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px;direction:ltr}
+.count div{background:var(--card);border:1px solid var(--soft);border-radius:40px 40px 10px 10px;padding:14px 2px 8px}
+.count b{display:block;font-size:31px;font-weight:700;color:var(--accent);font-variant-numeric:lining-nums tabular-nums;line-height:1.1}
+.count span{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.cal{margin:8px auto 14px;border:1px solid var(--soft);outline:1px solid var(--soft);outline-offset:5px;border-radius:6px;padding:16px 10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px 0;font-size:15px;font-variant-numeric:lining-nums}
+.grid span{height:32px;line-height:32px}
+.grid .h{font-size:12px;border-bottom:1px solid var(--soft)}
+.grid .d{position:relative;color:#fff;font-weight:700;isolation:isolate;line-height:28px}
+.grid .d::before{content:"";position:absolute;inset:-1px 0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath fill='%23668BA5' d='M12 22C4 16 0 12 0 6.500C0 2.800 2.800 0 6.300 0C8.700 0 10.800 1.300 12 3.300C13.200 1.300 15.300 0 17.700 0C21.200 0 24 2.800 24 6.500C24 12 20 16 12 22Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.map{display:block;margin:14px 0 10px;border-radius:14px;overflow:hidden;border:1px solid var(--soft)}
+.map svg{display:block;width:100%}
+.dots{display:flex;justify-content:center;gap:14px;margin-top:14px}
+.dots i{width:44px;height:44px;border-radius:50%;box-shadow:0 3px 8px #29475B22}
+.wish{background:var(--card);border-radius:10px;padding:12px 14px;margin-top:12px;text-align:left;overflow-wrap:anywhere}
+.wish b{display:block;color:var(--accent)}
+#wishSend{margin-top:14px}
+#music{position:fixed;right:max(14px,calc(50vw - 206px));bottom:18px;z-index:10;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px #29475B33}
+#modal{position:fixed;inset:0;z-index:15;background:#1D3445CC;display:flex;padding:16px;overflow:auto}
+#modal[hidden]{display:none}
+.box{position:relative;margin:auto;width:100%;max-width:380px;background:var(--card);border-radius:14px;padding:24px 20px;text-align:left;color:var(--ink)}
+.box h3{font-size:25px;margin-bottom:4px}
+.x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:17px "Cormorant Garamond",Georgia,serif;color:inherit;background:var(--card);border:1.5px solid #C6D9E5;border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}
+.opt[aria-pressed=true]{border-color:#668BA5;background:#EAF3F8}
+.step{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--soft);background:var(--card);font-size:20px;cursor:pointer;color:var(--ink)}
+.step output{display:inline-block;width:34px;text-align:center;font-variant-numeric:lining-nums}
+@media(max-width:360px){.recep{padding-inline:48px}.count{gap:5px}.count b{font-size:26px}.date{gap:10px}}
+</style>
+
+<div id="cover">
+  <div class="env">
+    <svg class="corner tl" viewBox="-65 -65 130 130"><use href="#spray"/></svg>
+    <svg class="corner br" viewBox="-65 -65 130 130"><use href="#spray"/></svg>
+    <div class="heart">&#9829;</div>
+    <p class="n"><span data-k="groom">Adam</span><br><small>&amp;</small><br><span data-k="bride">Laila</span></p>
+    <hr>
+    <p data-k="dateLong">January 21, 2027</p>
+    <p style="margin-top:12px">Cordially Invite You</p>
+    <button class="btn" id="open">Open</button>
+    <p class="tag sample">نموذج: الأسماء والمواعيد تجريبية</p>
+  </div>
+</div>
+
+<main>
+<header class="hero">
+  <p class="w">Welcome to our wedding</p>
+  <svg class="frame" viewBox="0 0 400 470" role="img" aria-label="Couple names in a floral frame">
+    <g fill="none" stroke="#9BB8CC">
+      <path stroke-width="2" d="M70 150C70 70 130 55 200 38C270 55 330 70 330 150V360C330 405 265 405 200 432C135 405 70 405 70 360Z"/>
+      <path stroke-width=".8" d="M82 155C82 85 135 70 200 53C265 70 318 85 318 155V355C318 392 260 392 200 417C140 392 82 392 82 355Z"/>
+    </g>
+    <use href="#swirl" transform="translate(200 36) scale(.8)"/><use href="#swirl" transform="translate(200 36) scale(-.8 .8)"/>
+    <use href="#swirl" transform="translate(200 434) scale(.7 -.7)"/><use href="#swirl" transform="translate(200 434) scale(-.7)"/>
+    <use href="#spray" transform="translate(76 140) scale(.9) rotate(25)"/>
+    <use href="#spray" transform="translate(322 355) scale(1.2) rotate(200)"/>
+    <text x="200" y="200" font-size="42" letter-spacing="2" data-k="groomUp">ADAM</text>
+    <text x="200" y="247" font-size="26" font-style="italic">&amp;</text>
+    <text x="200" y="302" font-size="42" letter-spacing="2" data-k="brideUp">LAILA</text>
+  </svg>
+</header>
+
+<section class="rv">
+  <svg class="side" style="left:-40px;top:-10px" viewBox="-65 -65 130 130"><use href="#spray"/></svg>
+  <h2>Ceremony Info</h2>
+  <p style="text-transform:uppercase;font-size:14px;letter-spacing:.06em">We joyfully announce<br>the wedding of our children</p>
+</section>
+
+<section class="rv">
+  <div class="person"><b data-k="groom">Adam</b><span>Groom</span></div>
+  <p class="amp">&amp;</p>
+  <div class="person"><b data-k="bride">Laila</b><span>Bride</span></div>
+</section>
+
+<section class="rv">
+  <svg class="side" style="right:-12px;top:20px;width:80px" viewBox="-12 -8 115 75"><use href="#swirl"/></svg>
+  <p data-k="hennaTitle">Girls Henna</p><p data-k="hennaPlace">(Laila's home)</p><p>AT</p>
+  <p class="time" data-k="hennaTime">7:00 PM</p>
+  <div class="date"><span data-k="hennaDay">Tuesday</span><b data-k="hennaNum">19</b><span data-k="hennaMonth">January</span></div>
+  <p data-k="hennaYear">2027</p>
+</section>
+
+<section class="rv">
+  <h2>Photo Gallery</h2>
+  <div class="gallery"><div class="ph">Your photo</div><div class="ph">Your photo</div></div>
+</section>
+
+<section class="rv recep">
+  <svg class="pillar" style="left:6px" viewBox="0 0 36 300" preserveAspectRatio="none"><path fill="none" stroke="#9BB8CC" d="M0 4H36M3 12H33M7 12V286M14 18V282M22 18V282M29 12V286M3 286H33M0 296H36"/></svg>
+  <svg class="pillar" style="right:6px" viewBox="0 0 36 300" preserveAspectRatio="none"><path fill="none" stroke="#9BB8CC" d="M0 4H36M3 12H33M7 12V286M14 18V282M22 18V282M29 12V286M3 286H33M0 296H36"/></svg>
+  <h2>Reception Info</h2>
+  <p style="text-transform:uppercase;font-weight:700">The reception will<br>take place at</p>
+  <p class="time" data-k="time">8:00 PM</p>
+  <div class="date"><span style="width:auto" data-k="day">Thursday</span><b data-k="num">21</b><span style="width:auto" data-k="month">January</span></div>
+  <p data-k="year">2027</p>
+</section>
+
+<section class="rv">
+  <h2>Countdown</h2>
+  <div class="count" id="count"><div><b id="cd">--</b><span>Days</span></div><div><b id="ch">--</b><span>Hours</span></div><div><b id="cm">--</b><span>Min</span></div><div><b id="cs">--</b><span>Sec</span></div></div>
+  <p id="today" hidden style="font-size:26px;color:var(--accent)">Today is the day &#9829;</p>
+</section>
+
+<section class="rv">
+  <div class="cal"><p id="calTitle" style="margin-bottom:8px;font-size:19px"></p><div class="grid" id="grid"></div></div>
+  <p style="margin:18px 0"><a id="gcal" target="_blank" rel="noopener">Add to Calendar</a></p>
+  <button class="btn" id="rsvpBtn">Confirm Attendance</button>
+  <svg viewBox="-100 -8 200 70" style="width:200px;display:block;margin:34px auto 0"><use href="#swirl"/><use href="#swirl" transform="scale(-1 1)"/></svg>
+</section>
+
+<section class="rv">
+  <h2>Wedding Reception Venue</h2>
+  <p data-k="venue">Venue name</p>
+  <a class="map maplink" target="_blank" rel="noopener" aria-label="Open venue in Google Maps">
+    <svg viewBox="0 0 396 210"><rect width="396" height="210" fill="#E8F0F5"/><path d="M110 0C90 60 150 100 100 210" stroke="#B7D5E4" stroke-width="9" fill="none"/><path d="M0 170C130 150 150 60 396 70M180 210C180 110 260 100 396 130M0 40L170 90M270 0L300 210" stroke="#fff" stroke-width="8" fill="none"/><path d="M205 112c-22-26-22-48 0-48s22 22 0 48Z" fill="#668BA5"/><circle cx="205" cy="82" r="6" fill="#40596B"/></svg>
+  </a>
+  <a class="maplink" target="_blank" rel="noopener">Get directions &#8599;</a>
+</section>
+
+<section class="rv">
+  <h2>Dress Code</h2>
+  <p>Pastel colors</p>
+  <div class="dots"><i style="background:#DCEAF2"></i><i style="background:#AFC9D9"></i><i style="background:#8CAFC4"></i><i style="background:#C9C4BD"></i><i style="background:#EFF5F8"></i></div>
+</section>
+
+<section class="rv" style="padding-bottom:110px">
+  <svg class="side" style="left:-45px;top:50px" viewBox="-65 -65 130 130"><use href="#spray"/></svg>
+  <h2 style="position:relative">Guestbook</h2>
+  <form id="wishForm" style="position:relative">
+    <input id="wn" placeholder="Enter your name*" required maxlength="60">
+    <textarea id="ww" placeholder="Enter your wishes*" required maxlength="400"></textarea>
+    <button class="btn">Send Wishes</button>
+  </form>
+  <div id="wishSend" hidden><p>One last step to deliver it:</p><a class="btn" id="wishWa" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+  <div id="wishes"><div class="wish sample"><b>Guest (sample)</b>Alf mabrouk! Wishing you a lifetime of happiness.</div></div>
+</section>
+</main>
+
+<button id="music" aria-label="Play or pause music" aria-pressed="false">&#9834;</button>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Confirm your attendance">
+  <div class="box">
+    <button class="x" aria-label="Close">&times;</button>
+    <form id="rsvp">
+      <h3>Confirm your attendance</h3>
+      <p style="margin-bottom:14px">Your presence would be an honor.</p>
+      <label for="rn">Your name</label><input id="rn" placeholder="Enter your name" maxlength="60" required>
+      <p>Will you attend?</p>
+      <button type="button" class="opt" data-v="yes" aria-pressed="false">&#10003;&ensp;I will attend</button>
+      <button type="button" class="opt" data-v="no" aria-pressed="false">&#10005;&ensp;Sorry, I can't make it</button>
+      <div class="step" id="guests" hidden><span>Number of guests<br>(including you)</span><span><button type="button" data-s="-1" aria-label="Fewer">&minus;</button><output id="gn">1</output><button type="button" data-s="1" aria-label="More">+</button></span></div>
+      <label for="rm">Message to the couple</label><textarea id="rm" placeholder="Leave a note (optional)" maxlength="400"></textarea>
+      <button class="btn" id="go" style="width:100%" disabled>Confirm</button>
+    </form>
+    <div id="done" hidden style="text-align:center">
+      <h3>Almost done!</h3>
+      <p style="margin:8px 0 16px">Send your reply to the couple on WhatsApp.</p>
+      <a class="btn" id="rsvpWa" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== عدّلي بيانات الدعوة هنا ===== */
+const C = {
+  sample: true, // غيّريها إلى false بعد إدخال بياناتك الحقيقية
+  groom: "Adam",
+  bride: "Laila",
+  wedding: "2027-01-21T20:00:00+02:00",
+  henna: "2027-01-19T19:00:00+02:00",
+  hennaTitle: "Girls Henna",
+  hennaPlace: "(Laila's home)",
+  venue: "Garden Hall, Cairo",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cairo",
+  whatsapp: "", // اكتبي الرقم بصيغة دولية بدون +، مثال: 2010XXXXXXXX
+  photos: [], // ضعي روابط الصور هنا: ["photo1.jpg","photo2.jpg"]
+  music: "" // اختياري: رابط ملف موسيقى MP3
+};
+/* ================================= */
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const set = (k,v) => $$(`[data-k="${k}"]`).forEach(e => e.textContent = v);
+
+const parts = iso => {
+  const d = new Date(iso);
+  const f = o => new Intl.DateTimeFormat("en-US",{timeZone:"Africa/Cairo",...o}).format(d);
+  return {d,day:f({weekday:"long"}),num:f({day:"2-digit"}),month:f({month:"long"}),m:+f({month:"numeric"}),year:f({year:"numeric"}),time:f({hour:"numeric",minute:"2-digit"})};
+};
+
+const W = parts(C.wedding), H = parts(C.henna);
+["groom","bride","venue","hennaTitle","hennaPlace"].forEach(k => set(k,C[k]));
+set("groomUp",C.groom.toUpperCase());
+set("brideUp",C.bride.toUpperCase());
+set("dateLong",`${W.month} ${+W.num}, ${W.year}`);
+["day","num","month","year","time"].forEach(k => set(k,W[k]));
+set("hennaDay",H.day); set("hennaNum",H.num); set("hennaMonth",H.month); set("hennaYear",H.year); set("hennaTime",H.time);
+document.title = `${C.groom} & ${C.bride} — Wedding Invitation`;
+
+if (!C.sample) $$(".sample").forEach(e => e.remove());
+$$(".maplink").forEach(a => a.href = C.mapsUrl);
+
+$$(".ph").forEach((p,i) => {
+  if (C.photos && C.photos[i]) {
+    const im = new Image();
+    im.src = C.photos[i];
+    im.alt = "Couple photo";
+    p.replaceChildren(im);
+  }
+});
+
+/* Countdown */
+function tick(){
+  const seconds = Math.floor((W.d-Date.now())/1000);
+  if(seconds<=0){
+    $("#count").style.display="none";
+    $("#today").hidden=false;
+    return;
+  }
+  const pad = n => String(n).padStart(2,"0");
+  $("#cd").textContent=Math.floor(seconds/86400);
+  $("#ch").textContent=pad(Math.floor(seconds/3600)%24);
+  $("#cm").textContent=pad(Math.floor(seconds/60)%60);
+  $("#cs").textContent=pad(seconds%60);
+}
+tick();
+setInterval(tick,1000);
+
+/* Calendar */
+$("#calTitle").textContent=`${W.month} ${W.year}`;
+const cell=(value,cls)=>{
+  const el=document.createElement("span");
+  el.textContent=value;
+  if(cls) el.className=cls;
+  $("#grid").append(el);
+};
+["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(day=>cell(day,"h"));
+const lead=(new Date(Date.UTC(+W.year,W.m-1,1)).getUTCDay()+6)%7;
+for(let i=0;i<lead;i++) cell("");
+for(let n=1;n<=new Date(Date.UTC(+W.year,W.m,0)).getUTCDate();n++) cell(n,n===+W.num?"d":"");
+const z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+$("#gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(`${C.groom} & ${C.bride} Wedding`)+`&dates=${z(W.d)}/${z(new Date(+W.d+4*36e5))}&location=`+encodeURIComponent(C.venue);
+
+/* Music */
+let ac,timer,step=0,player;
+function note(){
+  const sequence=[262,330,392,523,220,262,330,440,175,220,262,349,196,247,294,392];
+  const oscillator=ac.createOscillator(),gain=ac.createGain(),time=ac.currentTime;
+  oscillator.type="triangle";
+  oscillator.frequency.value=sequence[step++%sequence.length];
+  gain.gain.setValueAtTime(0,time);
+  gain.gain.linearRampToValueAtTime(.07,time+.03);
+  gain.gain.exponentialRampToValueAtTime(.001,time+1.4);
+  oscillator.connect(gain).connect(ac.destination);
+  oscillator.start(time);
+  oscillator.stop(time+1.5);
+}
+function music(on){
+  try{
+    if(C.music){
+      player=player||Object.assign(new Audio(C.music),{loop:true});
+      if(on) player.play().catch(()=>{}); else player.pause();
+    }else{
+      ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+      clearInterval(timer);
+      if(on){ac.resume();note();timer=setInterval(note,420);}
+    }
+    $("#music").setAttribute("aria-pressed",String(on));
+    $("#music").innerHTML=on?"&#10073;&#10073;":"&#9834;";
+  }catch(error){console.warn("Music could not be started:",error);}
+}
+$("#music").onclick=()=>music($("#music").getAttribute("aria-pressed")!=="true");
+
+/* Open invitation, falling petals and reveal */
+$("#open").onclick=()=>{
+  $("#cover").classList.add("gone");
+  music(true);
+  for(let i=0;i<34;i++){
+    const flake=document.createElement("span");
+    flake.className="flake";
+    flake.textContent="✿";
+    flake.style.cssText=`left:${Math.random()*100}vw;color:${["#FAFCFE","#C6D9E5","#8CAFC4"][i%3]};font-size:${12+Math.random()*18}px;--dx:${Math.random()*120-60}px;animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*.8}s`;
+    flake.onanimationend=()=>flake.remove();
+    document.body.append(flake);
+  }
+};
+
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add("in");observer.unobserve(entry.target);}
+    });
+  },{threshold:.08});
+  $$(".rv").forEach(section=>observer.observe(section));
+}
+
+/* WhatsApp, RSVP and guestbook */
+const wa=message=>{
+  if(!C.whatsapp.trim()) {
+    alert("Please add your WhatsApp number in the C settings first.");
+    return "#";
+  }
+  return `https://wa.me/${C.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(message)}`;
+};
+
+let attend=null,guests=1;
+const modal=$("#modal");
+$("#rsvpBtn").onclick=()=>{
+  modal.hidden=false;
+  $("#rsvp").hidden=false;
+  $("#done").hidden=true;
+  $("#rn").focus();
+};
+$(".x").onclick=()=>modal.hidden=true;
+modal.addEventListener("click",event=>{if(event.target===modal) modal.hidden=true;});
+document.addEventListener("keydown",event=>{if(event.key==="Escape") modal.hidden=true;});
+
+const check=()=>$("#go").disabled=!($("#rn").value.trim()&&attend);
+$("#rn").oninput=check;
+
+$$(".opt").forEach(button=>{
+  button.onclick=()=>{
+    attend=button.dataset.v;
+    $$(".opt").forEach(option=>option.setAttribute("aria-pressed",String(option===button)));
+    $("#guests").hidden=attend!=="yes";
+    check();
+  };
+});
+$$("[data-s]").forEach(button=>{
+  button.onclick=()=>{
+    guests=Math.min(10,Math.max(1,guests+Number(button.dataset.s)));
+    $("#gn").textContent=guests;
+  };
+});
+
+$("#rsvp").onsubmit=event=>{
+  event.preventDefault();
+  check();
+  if($("#go").disabled) return;
+  const noteText=$("#rm").value.trim();
+  const message=`${$("#rn").value.trim()}: ${attend==="yes"?`I will attend (${guests} guest${guests>1?"s":""})`:"Sorry, I can't make it"}${noteText?"\n"+noteText:""}`;
+  $("#rsvpWa").href=wa(message);
+  $("#rsvp").hidden=true;
+  $("#done").hidden=false;
+};
+
+$("#wishForm").onsubmit=event=>{
+  event.preventDefault();
+  const name=$("#wn").value.trim(),wish=$("#ww").value.trim();
+  if(!name||!wish) return;
+  const card=document.createElement("div"),bold=document.createElement("b");
+  card.className="wish";
+  bold.textContent=name;
+  card.append(bold,document.createTextNode(wish));
+  $("#wishes").prepend(card);
+  $("#wishWa").href=wa(`Wishes from ${name}:\n${wish}`);
+  $("#wishSend").hidden=false;
+  $("#ww").value="";
+};
+</script>
+</body>
+</html>
